@@ -68,7 +68,7 @@ install: (_install_bin 'cosmic-applets') (_link_applet 'cosmic-panel-button') (_
 # Vendor Cargo dependencies locally
 vendor:
     mkdir -p .cargo
-    cargo vendor --locked | head -n -1 > .cargo/config
+    CARGO_NET_GIT_FETCH_WITH_CLI=true cargo vendor --locked | head -n -1 > .cargo/config
     echo 'directory = "vendor"' >> .cargo/config
     tar pcf vendor.tar vendor
     rm -rf vendor
